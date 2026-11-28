@@ -10,15 +10,15 @@ public abstract class Usuario {
     private String situacao;
     private LocalDate dataUltimaAtualizacao;
 
-    protected Usuario(String nome, String matricula, LocalDate dataCadastro) throws RegraUsuarioException {
+    protected Usuario(String nome, String matricula, LocalDate dataCadastro) throws DadosInvalidos {
         if (nome == null || nome.trim().equals("")) {
-            throw new RegraUsuarioException("Faltou o nome do usuário.");
+            throw new DadosInvalidos("Faltou o nome do usuario.");
         }
         if (matricula == null || matricula.trim().equals("")) {
-            throw new RegraUsuarioException("Faltou a matrícula do usuário.");
+            throw new DadosInvalidos("Faltou a matricula do usuario.");
         }
         if (dataCadastro == null) {
-            throw new RegraUsuarioException("Faltou a data de cadastro.");
+            throw new DadosInvalidos("Faltou a data de cadastro.");
         }
 
         this.nome = nome.trim();
@@ -50,9 +50,9 @@ public abstract class Usuario {
         return false;
     }
 
-    public void alterarSituacao(LocalDate dataAlteracao) throws RegraUsuarioException {
+    public void alternaSituacaoAtual(LocalDate dataAlteracao) throws DadosInvalidos {
         if (dataAlteracao == null) {
-            throw new RegraUsuarioException("Faltou a data da alterção.");
+            throw new DadosInvalidos("Faltou a data da alteracao.");
         }
 
         if (situacao.equals(ativa)) {
