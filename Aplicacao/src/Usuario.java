@@ -12,10 +12,10 @@ public abstract class Usuario {
 
     protected Usuario(String nome, String matricula, LocalDate dataCadastro) throws RegraUsuarioException {
         if (nome == null || nome.trim().equals("")) {
-            throw new RegraUsuarioException("Faltou o nome do usuario.");
+            throw new RegraUsuarioException("Faltou o nome do usuário.");
         }
         if (matricula == null || matricula.trim().equals("")) {
-            throw new RegraUsuarioException("Faltou a matricula do usuario.");
+            throw new RegraUsuarioException("Faltou a matrícula do usuário.");
         }
         if (dataCadastro == null) {
             throw new RegraUsuarioException("Faltou a data de cadastro.");
@@ -52,7 +52,7 @@ public abstract class Usuario {
 
     public void alterarSituacao(LocalDate dataAlteracao) throws RegraUsuarioException {
         if (dataAlteracao == null) {
-            throw new RegraUsuarioException("Faltou a data da alteracao.");
+            throw new RegraUsuarioException("Faltou a data da alterção.");
         }
 
         if (situacao.equals(ativa)) {
