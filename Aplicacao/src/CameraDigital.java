@@ -1,4 +1,3 @@
-
 public class CameraDigital extends Equipamento implements Carga {
 
     private float nivelCargaBateria;
