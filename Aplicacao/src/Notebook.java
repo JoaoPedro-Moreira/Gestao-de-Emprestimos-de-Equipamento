@@ -1,4 +1,3 @@
-
 public class Notebook extends Equipamento implements Carga {
 
     private float nivelCargaBateria;
