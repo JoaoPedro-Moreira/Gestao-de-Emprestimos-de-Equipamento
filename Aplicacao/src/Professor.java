@@ -6,7 +6,7 @@ public class Professor extends Usuario {
 
     private String departamento;
 
-    public Professor(String nome, String matricula, LocalDate dataCadastro) throws RegraUsuarioException {
+    public Professor(String nome, String matricula, LocalDate dataCadastro) throws DadosInvalidos {
         super(nome, matricula, dataCadastro);
         departamento = "Departamento de Ensino e Extensão";
     }
@@ -15,9 +15,9 @@ public class Professor extends Usuario {
         return limiteEmprestimos;
     }
 
-    public static void aumentarLimite(int novoLimite) throws RegraUsuarioException {
+    public static void aumentarLimite(int novoLimite) throws DadosInvalidos {
         if (novoLimite <= limiteEmprestimos) {
-            throw new RegraUsuarioException("O novo limite tem que ser maior que o atual.");
+            throw new DadosInvalidos("O novo limite tem que ser maior que o atual.");
         }
         limiteEmprestimos = novoLimite;
     }
@@ -26,9 +26,9 @@ public class Professor extends Usuario {
         return departamento;
     }
 
-    public void alterarDepartamento(String novoDepartamento) throws RegraUsuarioException {
+    public void atualizarDepartamento(String novoDepartamento) throws DadosInvalidos {
         if (novoDepartamento == null || novoDepartamento.trim().equals("")) {
-            throw new RegraUsuarioException("O departamento não pode ficar vazio.");
+            throw new DadosInvalidos("O departamento nao pode ficar vazio.");
         }
         departamento = novoDepartamento.trim();
     }
