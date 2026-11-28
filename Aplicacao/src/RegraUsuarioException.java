@@ -1,6 +1,6 @@
-public class RegraUsuarioException extends Exception {
+public class DadosInvalidos extends Exception {
 
-    public RegraUsuarioException(String mensagem) {
+    public DadosInvalidos(String mensagem) {
         super(mensagem);
     }
 }
