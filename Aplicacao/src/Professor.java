@@ -28,7 +28,7 @@ public class Professor extends Usuario {
 
     public void alterarDepartamento(String novoDepartamento) throws RegraUsuarioException {
         if (novoDepartamento == null || novoDepartamento.trim().equals("")) {
-            throw new RegraUsuarioException("O departamento nao pode ficar vazio.");
+            throw new RegraUsuarioException("O departamento não pode ficar vazio.");
         }
         departamento = novoDepartamento.trim();
     }
