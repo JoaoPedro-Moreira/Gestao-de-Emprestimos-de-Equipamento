@@ -2,14 +2,13 @@ import java.time.LocalDate;
 
 public class Professor extends Usuario {
 
-    public static final String DEPARTAMENTO_INICIAL = "Departamento de Ensino e Extensão";
     private static int limiteEmprestimos = 3;
 
     private String departamento;
 
     public Professor(String nome, String matricula, LocalDate dataCadastro) throws RegraUsuarioException {
         super(nome, matricula, dataCadastro);
-        departamento = DEPARTAMENTO_INICIAL;
+        departamento = "Departamento de Ensino e Extensão";
     }
 
     public static int getLimiteProfessor() {
