@@ -372,7 +372,7 @@ public class CentrodeRecursos {
 
 
 
-    public void atualizarDepartamento(String matricula, String departamento)
+   public void atualizarDepartamento(String matricula, String departamento)
             throws DadosInvalidos {
 
         Usuario u = buscarUsuario(matricula);
@@ -385,6 +385,10 @@ public class CentrodeRecursos {
         p.atualizarDepartamento(departamento);
     }
 
+    public void alternarSituacaoUsuario(String matricula, LocalDate dataAlteracao) throws DadosInvalidos {
+        Usuario u = buscarUsuario(matricula);
+        u.alternaSituacaoAtual(dataAlteracao);
+    }
 
 
 
