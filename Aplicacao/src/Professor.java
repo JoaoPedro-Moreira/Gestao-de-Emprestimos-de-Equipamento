@@ -1,4 +1,4 @@
-import java.time.LocalDate;
+import java.time.LocalDate; // LocalDate: trabalha com data de calendario (dia, mes e ano)
 
 public class Professor extends Usuario {
 
@@ -6,7 +6,7 @@ public class Professor extends Usuario {
 
     private String departamento;
 
-    public Professor(String nome, String matricula, LocalDate dataCadastro) throws DadosInvalidos {
+    public Professor(String nome, String matricula, LocalDate dataCadastro) throws DadosInvalidos { // LocalDate: data de cadastro passada para o construtor
         super(nome, matricula, dataCadastro);
         departamento = "Departamento de Ensino e Extensão";
     }
@@ -27,10 +27,10 @@ public class Professor extends Usuario {
     }
 
     public void atualizarDepartamento(String novoDepartamento) throws DadosInvalidos {
-        if (novoDepartamento == null || novoDepartamento.trim().equals("")) {
+        if (novoDepartamento == null || novoDepartamento.trim().equals("")) { // .trim() tira espacos das pontas; .equals("") compara o conteudo do texto
             throw new DadosInvalidos("O departamento nao pode ficar vazio.");
         }
-        departamento = novoDepartamento.trim();
+        departamento = novoDepartamento.trim(); // .trim() remove espacos iniciais e finais antes de salvar o departamento
     }
 
     @Override
