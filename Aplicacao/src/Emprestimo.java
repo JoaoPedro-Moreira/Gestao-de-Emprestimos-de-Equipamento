@@ -82,7 +82,7 @@ public class Emprestimo {
 		
 		while (copiaData.isBefore(dataDevolucaoReal)) { // Execução repete enquanto a cópia não é igual a dataDevolucaoReal
 			copiaData = copiaData.plusDays(1); // Cada loop faz a copia ter 1 dia adicionado internamente
-			diasAtrasados = diasAtrasados +1; // Incrementa para obter a diferença em dias
+			diasAtrasados++; // Incrementa para obter a diferença em dias
 		}
 		
 		return diasAtrasados;
