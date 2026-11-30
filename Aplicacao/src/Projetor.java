@@ -1,9 +1,12 @@
 public class Projetor extends Equipamento{
-	private Boolean hdmiDisponivel; // Classe Boolean permite comparações com null
+	/* Boolean é diferente de boolean. o Boolean é uma classe
+	   Classe Boolean deixar comparações com null*/
+	
+	private Boolean hdmiDisponivel;
 	private static int prazoEmprestimo = 2;
 	
 	public Projetor(String codigoPatrimonio, String nome, String marca, String modelo, Boolean hdmiDisponivel) throws DadosInvalidos {
-		super(codigoPatrimonio, nome, marca, modelo);
+		super(codigoPatrimonio, nome, marca, modelo); // Chama o super para passar os dados obrigatórios
 		
 		if (hdmiDisponivel == null)  {
 			throw new DadosInvalidos("O cabo HDMI deve ter sua disponibilidade informada");
@@ -33,6 +36,8 @@ public class Projetor extends Equipamento{
 
 	@Override
 	public boolean analiseCondicaoEmprestimo() {
+		// É um ternário, um if else simplificado
+		// hdmiDisponivel é true ? Se sim, retorna true, senão, é retorna falase
 		return hdmiDisponivel ? true : false;
 	}
 

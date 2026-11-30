@@ -22,10 +22,10 @@ public abstract class Equipamento {
 			throw new DadosInvalidos("o modelo do equipamento não deve ser composto somente de espaços em branco e nem ser vazio");
 		}
 		
-		this.codigoPatrimonio = codigoPatrimonio;
-		this.nome = nome;
-		this.marca = marca;
-		this.modelo = modelo;
+		this.codigoPatrimonio = codigoPatrimonio.trim(); // Trim retira os espaços em branco no ínicio e no fim da String 
+		this.nome = nome.trim();
+		this.marca = marca.trim();
+		this.modelo = modelo.trim();
 		situacao = "Disponível";
 	}
 
@@ -49,9 +49,11 @@ public abstract class Equipamento {
 		return situacao;
 	}
 	
+	// Métodos abstratos para serem usados em classes que herdam Equipamento
 	public abstract boolean analiseCondicaoEmprestimo();
 	public abstract int consultarPrazoEmprestimo();
 	
+	// Atualiza a situção para cada contexto
 	protected void retiradaEmprestimo() {
 		situacao = "Emprestado";
 	}

@@ -1,17 +1,18 @@
 import java.time.LocalDate;
 
 public class Emprestimo {
-	private Usuario usuario;
+	private Usuario usuario; // Associação entre classe, trazendo uma referência direta de uma classe para outra
 	private Equipamento equipamento;
 	private LocalDate dataRetirada;
 	private LocalDate dataPrevistaDevolucao;
-	private LocalDate dataDevolucaoReal = null;
+	private LocalDate dataDevolucaoReal = null; // É null pq não há definição de dado nessa parte
 	
 	public Emprestimo(Usuario usuario, Equipamento equipamento, LocalDate dataRetirada) throws DadosInvalidos {
 		if (usuario == null) {
 			throw new DadosInvalidos("A vinculão de um usuário é obrigatória para criar um empréstimo");
 		}
 		
+		// equalsIgnoreCase verifica o que há escrito sem considerar maiúsculas e minúsculas
 		if (!usuario.getSituacao().equalsIgnoreCase("Ativa")) {
 			throw new DadosInvalidos("Somente usuários com cadastro ativo estão liberados para efetuar o empréstimos");
 		}
@@ -63,6 +64,7 @@ public class Emprestimo {
 			throw new DadosInvalidos("A data da devolução efetiva não pode ser nula");
 		}
 		
+		// isBefore compara se a data passa por parâmetro é anterior à data salva anteriormente
 		if (devolucaoEfetiva.isBefore(dataRetirada)) {
 			throw new DadosInvalidos("O registro da devolução do equipamento somente é efetuado caso a data da devolução efetiva seja posterior ou igual à data de retirada");
 		}
@@ -80,7 +82,7 @@ public class Emprestimo {
 		
 		while (copiaData.isBefore(dataDevolucaoReal)) { // Execução repete enquanto a cópia não é igual a dataDevolucaoReal
 			copiaData = copiaData.plusDays(1); // Cada loop faz a copia ter 1 dia adicionado internamente
-			diasAtrasados++; // Incrementa para obter a diferença em dias
+			diasAtrasados = diasAtrasados +1; // Incrementa para obter a diferença em dias
 		}
 		
 		return diasAtrasados;
